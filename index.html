@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link rel="icon" href="./favicon.png" />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <!-- Font Awesome -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"rel="stylesheet"/>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/media.css">
+  </head>
+  <body>
+    <!-- ================= Header ================= -->
+    <header class="app-header">
+      <div class="container py-5">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-4">
+            <div class="logo-circle">
+              <i class="fa-solid fa-utensils"></i>
+            </div>
+            <div>
+              <h1 class="brand-title mb-0">What's For Dinner</h1>
+              <p class="brand-sub mb-0">Your daily meal inspiration</p>
+            </div>
+          </div>
+
+          <!-- Desktop nav -->
+          <div class="d-none md:d-flex align-items-center gap-7">
+            <button class="icon-btn" aria-label="Saved"><i class="fa-solid fa-bookmark"></i></button>
+            <button class="icon-btn" aria-label="Recent"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            <button class="icon-btn" aria-label="Settings"><i class="fa-solid fa-gear"></i></button>
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg"alt="Profile"class="profile-img"/>
+          </div>
+
+          <!-- Mobile toggle -->
+          <button
+            id="mobile-menu-btn"
+            class="icon-btn md:d-none"
+            type="button"
+            aria-controls="mobile-menu"
+            aria-label="Menu"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="d-none md:d-none" id="mobile-menu">
+          <div class="d-flex flex-column gap-5 mt-5 pt-5 mobile-menu-border">
+            <button class="icon-btn d-flex align-items-center">
+              <i class="fa-solid fa-bookmark me-5"></i><span>Saved Recipes</span>
+            </button>
+            <button class="icon-btn d-flex align-items-center">
+              <i class="fa-solid fa-clock-rotate-left me-5"></i><span>Recent</span>
+            </button>
+            <button class="icon-btn d-flex align-items-center">
+              <i class="fa-solid fa-gear me-5"></i><span>Settings</span>
+            </button>
+            <button class="icon-btn d-flex align-items-center">
+              <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg"alt="Profile"class="profile-img profile-img-sm me-5"/>
+              <span>Profile</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Main ================= -->
+    <main class="container py-9">
+      <section id="recipe-display-section" class="recipe-card d-none">
+        <div class="row g-0 recipe-row">
+          <!-- ===== Image column ===== -->
+          <div class="lg:col-5 recipe-media">
+            <img id="recipe-image" class="recipe-img" src="./images/OIP (1).webp" alt="" />
+            <div class="rating-badge">
+              <i class="fa-solid fa-star"></i>
+              <span class="fw-semibold" id="rating-average">4.8</span>
+              <span class="rating-count" id="rating-quantity">(234 reviews)</span>
+            </div>
+
+            <div class="stats-box">
+              <div class="row text-center g-2">
+                <div class="col-4">
+                  <i class="fa-solid fa-clock stat-icon text-orange"></i>
+                  <p class="stat-label">Prep Time</p>
+                  <p class="stat-value" id="prep-time-display">15 min</p>
+                </div>
+                <div class="col-4">
+                  <i class="fa-solid fa-fire-burner stat-icon text-red"></i>
+                  <p class="stat-label">Cook Time</p>
+                  <p class="stat-value" id="cook-time-display">20 min</p>
+                </div>
+                <div class="col-4">
+                  <i class="fa-solid fa-users stat-icon text-blue"></i>
+                  <p class="stat-label">Servings</p>
+                  <p class="stat-value" id="servings-display">4 people</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Content column ===== -->
+          <div class="lg:col-7 recipe-body">
+            <!-- Title row -->
+            <div class="d-flex flex-column-reverse md:flex-row gap-5 justify-content-between mb-7">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                  <span class="pill pill-easy" id="difficulty-badge">Easy</span>
+                  <span class="pill pill-category" id="category-badge">Italian</span>
+                </div>
+                <h3 class="recipe-title" id="recipe-name">Creamy Spaghetti Carbonara</h3>
+                <p class="recipe-desc mb-0" id="recipe-description">
+                  A classic Italian pasta dish with eggs, cheese, and pancetta
+                </p>
+              </div>
+              <div class="d-flex gap-3 align-self-end md:align-self-center">
+                <button class="action-btn" aria-label="Save"><i class="fa-solid fa-bookmark"></i></button>
+                <button class="action-btn" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+              </div>
+            </div>
+
+            <!-- Time warning -->
+            <div id="time-warning" class="time-warning d-none">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <p class="warn-title mb-0">Extended Preparation Time</p>
+                <p class="warn-text mb-0">
+                  This recipe requires more than 45 minutes to prepare. Plan accordingly!
+                </p>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs-bar">
+              <div class="row g-2">
+                <div class="col-3">
+                  <button class="tab-button active" data-tab="ingredients">
+                    <i class="fa-solid fa-list-check"></i><span>Ingredients</span>
+                  </button>
+                </div>
+                <div class="col-3">
+                  <button class="tab-button" data-tab="instructions">
+                    <i class="fa-solid fa-book-open"></i><span>Instructions</span>
+                  </button>
+                </div>
+                <div class="col-3">
+                  <button class="tab-button" data-tab="nutrition">
+                    <i class="fa-solid fa-chart-pie"></i><span>Nutrition</span>
+                  </button>
+                </div>
+                <div class="col-3">
+                  <button class="tab-button" data-tab="tips">
+                    <i class="fa-solid fa-lightbulb"></i><span>Chef's Tips</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ingredients -->
+            <div id="ingredients-tab" class="tab-content-box">
+              <div class="ingredients-box">
+                <ul class="list-unstyled mb-0" id="ingredients-list"></ul>
+              </div>
+            </div>
+
+            <!-- Instructions -->
+            <div id="instructions-tab" class="tab-content-box d-none">
+              <div id="instructions-list"></div>
+            </div>
+
+            <!-- Nutrition -->
+            <div id="nutrition-tab" class="tab-content-box d-none">
+              <div class="row g-5">
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-orange-soft"><i class="fa-solid fa-fire text-orange"></i></div>
+                      <span class="nutri-label">Calories</span>
+                    </div>
+                    <span class="nutri-value" id="calories-value"></span>
+                  </div>
+                </div>
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-blue-soft"><i class="fa-solid fa-dumbbell text-blue"></i></div>
+                      <span class="nutri-label">Protein</span>
+                    </div>
+                    <span class="nutri-value" id="protein-value"></span>
+                  </div>
+                </div>
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-yellow-soft"><i class="fa-solid fa-wheat-awn text-yellow"></i></div>
+                      <span class="nutri-label">Carbohydrates</span>
+                    </div>
+                    <span class="nutri-value" id="carbs-value"></span>
+                  </div>
+                </div>
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-red-soft"><i class="fa-solid fa-droplet text-red"></i></div>
+                      <span class="nutri-label">Fat</span>
+                    </div>
+                    <span class="nutri-value" id="fat-value"></span>
+                  </div>
+                </div>
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-green-soft"><i class="fa-solid fa-seedling text-green"></i></div>
+                      <span class="nutri-label">Fiber</span>
+                    </div>
+                    <span class="nutri-value" id="fiber-value"></span>
+                  </div>
+                </div>
+                <div class="md:col-6">
+                  <div class="nutri-item">
+                    <div class="d-flex align-items-center">
+                      <div class="nutri-icon bg-pink-soft"><i class="fa-solid fa-cube text-pink"></i></div>
+                      <span class="nutri-label">Sodium</span>
+                    </div>
+                    <span class="nutri-value" id="sodium-value"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tips -->
+            <div id="tips-tab" class="tab-content-box d-none">
+              <div id="tips-list"></div>
+            </div>
+
+            <!-- Footer button -->
+            <div class="recipe-footer">
+              <button id="try-another-btn" class="btn-orange">
+                <i class="fa-solid fa-rotate me-3"></i>Try Another Recipe
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
